@@ -1,0 +1,6 @@
+{
+  "name": "Nono — Noa Maréchal Career Assistant",
+  "description": "Minimalist multilingual voice portfolio powered by Gemini 4 Live. Speak with Nono in French, English, Spanish, Portuguese, or Chinese to explore Noa Maréchal's career in Business Operations, RevOps, Growth, and AI Automation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
