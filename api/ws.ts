@@ -55,7 +55,7 @@ wss.on("connection", async (client, request) => {
       } else if (msg.type === "text" && msg.text) {
         session.sendClientContent({ turns: [{ role: "user", parts: [{ text: msg.text }] }], turnComplete: true });
       } else if (msg.type === "context_language" && msg.lang) {
-        send({ type: "language_context_note", lang: msg.lang });
+        session.sendContextUpdate({ systemInstruction: systemInstruction(msg.lang) });
       }
     } catch (error) {
       console.warn("Ignoring malformed WebSocket message:", error);
