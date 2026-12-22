@@ -274,7 +274,7 @@ export function useNonoLive({
         streamRef.current = stream;
 
         const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsUrl = `${protocol}//${window.location.host}/ws/live?lang=${encodeURIComponent(
+        const wsUrl = `${protocol}//${window.location.host}/api/ws?lang=${encodeURIComponent(
           languageRef.current
         )}&voice=${encodeURIComponent(voiceName)}`;
         const ws = new WebSocket(wsUrl);
