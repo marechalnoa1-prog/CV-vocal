@@ -2,7 +2,7 @@ import http from "node:http";
 import { GoogleGenAI, Modality, Type, EndSensitivity, StartSensitivity, type LiveServerMessage } from "@google/genai";
 import { WebSocket, WebSocketServer } from "ws";
 
-const MODEL = "gemini-3.8-live";
+const MODEL = "gemini-4-live";
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
   apiVersion: "v1beta",
