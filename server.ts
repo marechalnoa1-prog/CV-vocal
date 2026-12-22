@@ -155,7 +155,7 @@ async function startServer() {
 
   server.on("upgrade", (request, socket, head) => {
     const reqUrl = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
-    if (reqUrl.pathname === "/ws/live") {
+    if (reqUrl.pathname === "/api/ws" || reqUrl.pathname === "/ws/live") {
       wss.handleUpgrade(request, socket, head, (ws) => {
         wss.emit("connection", ws, request);
       });
