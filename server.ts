@@ -155,7 +155,7 @@ async function startServer() {
 
   server.on("upgrade", (request, socket, head) => {
     const reqUrl = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
-    if (reqUrl.pathname === "/ws/live") {
+    if (reqUrl.pathname === "/api/ws" || reqUrl.pathname === "/ws/live") {
       wss.handleUpgrade(request, socket, head, (ws) => {
         wss.emit("connection", ws, request);
       });
@@ -194,7 +194,7 @@ async function startServer() {
 
     try {
       session = await liveAi.live.connect({
-        model: "gemini-4-live",
+        model: "gemini-3.8-live",
         config: {
           responseModalities: [Modality.AUDIO],
           speechConfig: {
